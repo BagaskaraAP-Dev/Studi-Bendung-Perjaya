@@ -1,0 +1,95 @@
+<p>Oleh <a href="https://mooncrust.my.id/bagaskara">Bagaskara Amukti Palapa</a> (<a href="https://mooncrust.my.id">mooncrust.my.id</a>)</p>
+<p>Bendung Perjaya di OKU Timur panjangnya 215,5 m dan punya sepuluh pintu. Saya menyimpan ukurannya di satu file Python sepanjang 125 baris, lalu memakai file itu untuk menghitung kekuatannya dan menggambar sepuluh lembar di AutoCAD.</p>
+<figure><img src="https://raw.githubusercontent.com/BagaskaraAP-Dev/Studi-Bendung-Perjaya/main/gambar/potongan-fg1.jpg" alt="Potongan Bendung Perjaya hasil gambar skrip di AutoCAD"><figcaption>Potongan Bendung Perjaya hasil gambar skrip di AutoCAD</figcaption></figure>
+<p>Hasil studinya, yaitu kenapa bendung ini kokoh, ada di <a href="https://mooncrust.my.id/karya/bendung-perjaya">mooncrust.my.id/karya/bendung-perjaya</a>. Tulisan ini tentang kodenya.</p>
+<h2>Data dipisah dari hitungan</h2>
+<p>Ukurannya saya baca dari gambar as-built di jurnal Lestari (2014). Tiap bagian bendung jadi satu baris di <code>data_bendung.py</code>:</p>
+<pre><code class="language-python">TIPE = {
+    &quot;A&quot;: dict(pintu=&quot;FG1-FG3&quot;, mercu=77.0, kolam=71.0, ambang=73.0,
+              dasar=68.0, halang=67.0, panjang_kolam=30.0),
+    &quot;B&quot;: dict(pintu=&quot;FG4-FG5&quot;, mercu=77.0, kolam=70.0, ambang=73.0,
+              dasar=66.5, halang=65.5, panjang_kolam=40.0),
+}
+</code></pre>
+<p>Angka 77.0 dan lainnya adalah elevasi dalam meter. Lereng betonnya selalu 1:2, jadi fungsi <code>profil()</code> bisa menyusun seluruh potongan bendung dari enam angka itu dan letak ambang ujungnya.</p>
+<p>Angka di gambar cetak ulang mudah salah baca. Cara saya mengeceknya dengan menjumlahkan potongan ukuran, lalu mencocokkannya dengan panjang total yang tertulis:</p>
+<pre><code>7 x 20 + 3 x 12,5 + 10 x 3 + 8 = 215,5 m
+</code></pre>
+<h2>Berat beton dari luas poligon</h2>
+<p>Potongan bendung adalah poligon, jadi luas dan titik beratnya bisa dihitung dengan rumus shoelace:</p>
+<pre><code class="language-python">def poligon(titik):
+    a = cx = cz = 0.0
+    for (x1, z1), (x2, z2) in zip(titik, titik[1:] + titik[:1]):
+        s = x1 * z2 - x2 * z1
+        a += s; cx += (x1 + x2) * s; cz += (z1 + z2) * s
+    a /= 2
+    return abs(a), cx / (6 * a), cz / (6 * a)
+</code></pre>
+<p>Luas potongan FG1 sampai FG3 keluar 181,75 m². Dikali berat beton 24 kN per m³, tiap meter lebar bendung beratnya 4.362 kN. Air di hulu mendorongnya dengan 347 kN.</p>
+<h2>Tekanan air di bawah beton</h2>
+<p>Air merembes lewat tanah di bawah bendung dan ikut mengangkatnya. Tekanannya turun sepanjang jalur rembesan. Skrip menyimpan jalur itu sebagai daftar titik, lalu mencari tekanan di 540 irisan kecil sepanjang dasar bendung dan menjumlahkannya. Hasilnya 2.045 kN ke atas.</p>
+<figure><img src="https://raw.githubusercontent.com/BagaskaraAP-Dev/Studi-Bendung-Perjaya/main/gambar/gaya-angkat.jpg" alt="Tekanan air di dasar tubuh Bendung Perjaya"><figcaption>Tekanan air di dasar tubuh Bendung Perjaya</figcaption></figure>
+<p>Berat yang tersisa 2.567 kN. Gesekannya dengan dasar kerikil 3,7 kali dorongan air, dan syarat di buku KP-02 dari Kementerian PU 2,0.</p>
+<h2>Loncat air dicari dengan membagi dua</h2>
+<p>Air yang jatuh dari mercu makin cepat dan makin tipis. Kedalamannya ada di persamaan yang tidak bisa langsung dibalik, jadi saya memakai bisection: ambil batas bawah dan atas, cek tengahnya, buang separuh yang salah, lalu ulangi 80 kali.</p>
+<pre><code class="language-python">def loncat(q, energi):
+    lo, hi = 1e-3, (q * q / G) ** (1 / 3)
+    for _ in range(80):
+        y = (lo + hi) / 2
+        if y + q * q / (2 * G * y * y) &gt; energi: lo = y
+        else: hi = y
+</code></pre>
+<p>Dari situ keluar kecepatannya, 13,4 m per detik, dan panjang kolam yang diperlukan, 28,8 m. Kolam yang terpasang 30 m.</p>
+<figure><img src="https://raw.githubusercontent.com/BagaskaraAP-Dev/Studi-Bendung-Perjaya/main/gambar/loncat-air.jpg" alt="Loncat air di kolam olak Bendung Perjaya"><figcaption>Loncat air di kolam olak Bendung Perjaya</figcaption></figure>
+<h2>Dicocokkan dengan uji laboratorium</h2>
+<p>Rumus bisa saja dipakai dengan ukuran yang salah. Untungnya jurnal itu memuat hasil uji model 1:50, lengkap dengan debit dan muka airnya. Saya memasukkan muka air dari laboratorium ke rumus pelimpah, lalu membandingkan debitnya.</p>
+<table>
+<thead>
+<tr>
+<th>Debit di model</th>
+<th>Hasil rumus</th>
+<th>Selisih</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>600 m³/dtk</td>
+<td>671</td>
+<td>12%</td>
+</tr>
+<tr>
+<td>1.000 m³/dtk</td>
+<td>1.061</td>
+<td>6%</td>
+</tr>
+<tr>
+<td>1.400 m³/dtk</td>
+<td>1.417</td>
+<td>1%</td>
+</tr>
+<tr>
+<td>1.900 m³/dtk</td>
+<td>1.865</td>
+<td>2%</td>
+</tr>
+<tr>
+<td>2.200 m³/dtk</td>
+<td>2.251</td>
+<td>2%</td>
+</tr>
+</tbody>
+</table>
+<p>Di debit besar hasilnya dekat. Di debit kecil rumusnya meleset, misalnya 149 untuk debit 100.</p>
+<h2>AutoCAD digambar oleh skrip</h2>
+<p><code>gambar.py</code> menyambung ke AutoCAD lewat COM dan menggambar sepuluh lembar A3. Angka hasil hitungan ikut diambil langsung dari <code>hitung.py</code>, jadi angka di gambar tidak saya ketik ulang.</p>
+<figure><img src="https://raw.githubusercontent.com/BagaskaraAP-Dev/Studi-Bendung-Perjaya/main/gambar/jendela-autocad.png" alt="File Bendung-Perjaya.dwg dibuka di AutoCAD"><figcaption>File Bendung-Perjaya.dwg dibuka di AutoCAD</figcaption></figure>
+<p>AutoCAD sering menolak perintah COM saat masih sibuk. Semua panggilan saya bungkus fungsi yang menunggu 0,15 detik lalu mencoba lagi. Pencetakan PDF-nya memakai <code>accoreconsole</code>, AutoCAD tanpa jendela.</p>
+<h2>Coba sendiri</h2>
+<p>Hitungannya hanya butuh Python 3, tanpa pustaka tambahan:</p>
+<pre><code>git clone https://github.com/BagaskaraAP-Dev/Studi-Bendung-Perjaya
+cd Studi-Bendung-Perjaya
+python hitungan/hitung.py
+</code></pre>
+<p>Kode, file DWG, dan laporannya ada di <a href="https://github.com/BagaskaraAP-Dev/Studi-Bendung-Perjaya">GitHub: Studi-Bendung-Perjaya</a>. Jenis tanah fondasi dan mutu beton tidak ada di sumber yang saya temukan, jadi hitungan ini untuk belajar saja. Kalau menemukan salah hitung, kabari saya di sana.</p>
+<p>Saya Bagaskara Amukti Palapa, mahasiswa Teknik Informatika Universitas Bina Darma semester 1. Karya lain ada di <a href="https://mooncrust.my.id/karya">mooncrust.my.id/karya</a>.</p>
+<p>Sumber: <a href="https://sda.pu.go.id/jurnal/jurnalth/index.php/JTH/article/view/304">Lestari, S. (2014), Jurnal Teknik Hidraulik</a> dan <a href="https://luk.staff.ugm.ac.id/atur/sda/kp/KP02-BangunanUtama.pdf">KP-02: Bangunan Utama</a>.</p>
