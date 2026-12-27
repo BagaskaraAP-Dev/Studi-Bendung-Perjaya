@@ -1,6 +1,6 @@
 # Kenapa Bendung Perjaya Kokoh?
 
-Studi Bendung Perjaya di Sungai Komering, OKU Timur, Sumatera Selatan: laporan, 10 lembar gambar AutoCAD, dan hitungannya dalam Python. Dibuat oleh [Bagaskara Amukti Palapa](https://mooncrust.my.id/bagaskara), 261420008, mahasiswa Teknik Informatika Universitas Bina Darma semester 1. 27 Desember 2026.
+Studi Bendung Perjaya di Sungai Komering, OKU Timur, Sumatera Selatan: laporan, 10 lembar gambar AutoCAD, dan hitungannya dalam Python. Dibuat oleh [Bagaskara Amukti Palapa](https://mooncrust.my.id/bagaskara), [mooncrust.my.id](https://mooncrust.my.id). 27 Desember 2026.
 
 Bacaan per nomor ada di [mooncrust.my.id/karya/bendung-perjaya](https://mooncrust.my.id/karya/bendung-perjaya).
 

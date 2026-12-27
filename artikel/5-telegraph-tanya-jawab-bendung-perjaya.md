@@ -40,4 +40,4 @@ Saya tidak bisa menilainya, karena data tanah fondasi dan mutu betonnya tidak sa
 
 Di [mooncrust.my.id/karya/bendung-perjaya](https://mooncrust.my.id/karya/bendung-perjaya), sembilan nomor dengan tabel dan gambar AutoCAD. File DWG dan kode Python-nya ada di [GitHub](https://github.com/BagaskaraAP-Dev/Studi-Bendung-Perjaya).
 
-Ditulis oleh [Bagaskara Amukti Palapa](https://mooncrust.my.id/bagaskara), mahasiswa Teknik Informatika Universitas Bina Darma semester 1. Karya lain: [mooncrust.my.id/karya](https://mooncrust.my.id/karya).
+Ditulis oleh [Bagaskara Amukti Palapa](https://mooncrust.my.id/bagaskara). Karya lain: [mooncrust.my.id/karya](https://mooncrust.my.id/karya).

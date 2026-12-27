@@ -1,4 +1,4 @@
-Oleh [Bagaskara Amukti Palapa](https://mooncrust.my.id/bagaskara), 261420008, mahasiswa Teknik Informatika Universitas Bina Darma semester 1. 27 Desember 2026.
+Oleh [Bagaskara Amukti Palapa](https://mooncrust.my.id/bagaskara), [mooncrust.my.id](https://mooncrust.my.id). 27 Desember 2026.
 
 Bendung Perjaya membelokkan air Sungai Komering ke saluran irigasi di OKU Timur, Sumatera Selatan. Umurnya sekitar 30 tahun dan masih dipakai. Saya mencari tahu kenapa bangunan ini kokoh, dengan membaca gambar as-built-nya, menghitung ulang bagian yang ukurannya terbaca, lalu menggambarnya lagi di AutoCAD.
 

@@ -102,6 +102,6 @@ python hitungan/hitung.py
 
 Kode, file DWG, dan laporannya ada di [GitHub: Studi-Bendung-Perjaya](https://github.com/BagaskaraAP-Dev/Studi-Bendung-Perjaya). Jenis tanah fondasi dan mutu beton tidak ada di sumber yang saya temukan, jadi hitungan ini untuk belajar saja. Kalau menemukan salah hitung, kabari saya di sana.
 
-Saya Bagaskara Amukti Palapa, mahasiswa Teknik Informatika Universitas Bina Darma semester 1. Karya lain ada di [mooncrust.my.id/karya](https://mooncrust.my.id/karya).
+Saya Bagaskara Amukti Palapa. Karya lain ada di [mooncrust.my.id/karya](https://mooncrust.my.id/karya).
 
 Sumber: [Lestari, S. (2014), Jurnal Teknik Hidraulik](https://sda.pu.go.id/jurnal/jurnalth/index.php/JTH/article/view/304) dan [KP-02: Bangunan Utama](https://luk.staff.ugm.ac.id/atur/sda/kp/KP02-BangunanUtama.pdf).

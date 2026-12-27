@@ -42,4 +42,4 @@ Semua ukuran saya baca dari gambar as-built di [jurnal Lestari (2014)](https://s
 
 Masih ada alasan lain, dari pintu penguras pasir sampai uji model di laboratorium. Semuanya saya susun bernomor di [Kenapa Bendung Perjaya Kokoh?](https://mooncrust.my.id/karya/bendung-perjaya), lengkap dengan tabel dan sepuluh lembar gambar AutoCAD. File DWG dan hitungannya terbuka di [GitHub](https://github.com/BagaskaraAP-Dev/Studi-Bendung-Perjaya).
 
-Saya Bagaskara Amukti Palapa, mahasiswa semester 1 Universitas Bina Darma. Karya saya yang lain ada di [mooncrust.my.id/karya](https://mooncrust.my.id/karya).
+Saya Bagaskara Amukti Palapa. Karya saya yang lain ada di [mooncrust.my.id/karya](https://mooncrust.my.id/karya).

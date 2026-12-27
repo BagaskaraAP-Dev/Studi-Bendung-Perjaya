@@ -178,7 +178,7 @@ class Lembar:
         for x in (150, 262, 330, 372): self.garis(m(x, 8), m(x, 24), "BETON-TIPIS")
         self.teks("STUDI BENDUNG PERJAYA, OKU TIMUR", m(15, 17.6), 3.0); self.teks("Digambar ulang dari gambar as-built untuk belajar, bukan dokumen resmi", m(15, 11.6), 2.0)
         self.teks(self.judul, m(153, 14.8), 2.7)
-        self.teks("Bagaskara Amukti Palapa, 261420008", m(265, 18.4), 2.0); self.teks("Teknik Informatika semester 1", m(265, 14.6), 2.0); self.teks("Universitas Bina Darma", m(265, 10.8), 2.0)
+        self.teks("Bagaskara Amukti Palapa", m(265, 18.4), 2.0); self.teks("mooncrust.my.id", m(265, 10.8), 2.0)
         self.teks("Tanggal", m(333, 18.6), 1.8); self.teks("27 Desember 2026", m(333, 12.2), 2.3)
         self.teks("Lembar", m(375, 18.6), 1.8); self.teks(f"S-{self.no:02d} / {self.total:02d}", m(375, 11.6), 3.2)
 
