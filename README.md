@@ -15,6 +15,7 @@ Bacaan per nomor ada di [mooncrust.my.id/karya/bendung-perjaya](https://mooncrus
 | [`autocad/Gambar-Bendung-Perjaya-A3.pdf`](autocad/Gambar-Bendung-Perjaya-A3.pdf) | 10 lembar A3 siap cetak |
 | [`data_bendung.py`](data_bendung.py) | Semua ukuran bendung, dibaca dari gambar as-built |
 | [`hitungan/hitung.py`](hitungan/hitung.py) | Hitungan, hasilnya di `hasil.json` |
+| [`gambar/`](gambar) | Potongan gambar yang dipakai di artikel |
 
 ## Delapan alasan
 
@@ -62,6 +63,17 @@ Daftar lengkapnya ada di laporan.
 ## In English
 
 A student study of the Perjaya barrage on the Komering River in South Sumatra, Indonesia. It contains a 12-page report in Indonesian, ten A3 AutoCAD sheets redrawn from published as-built drawings, and a Python script that checks sliding, overturning, seepage (Lane), stilling basin length and scour (Lacey) against the Indonesian KP-02 criteria. All dimensions live in `data_bendung.py`, which both the calculation and the drawing scripts read. Foundation soil and concrete grade were not available, so this is for learning only.
+
+## Tulisan tentang studi ini
+
+- [Kenapa Bendung Perjaya Kokoh? Hitungan dan Gambar AutoCAD](https://bagaskaraamuktipalapa.blogspot.com/2026/12/kenapa-bendung-perjaya-kokoh-hitungan.html) (Blogspot)
+- [Menghitung Bendung Perjaya dengan Satu File Python](https://bagaskaraamuktipalapa.wordpress.com/2026/12/27/menghitung-bendung-perjaya-dengan-python/) (WordPress)
+- [Kenapa Bendung Perjaya Tidak Terdorong Air?](https://medium.com/@karabagas580/kenapa-bendung-perjaya-tidak-terdorong-air-3343e5e34e18) (Medium)
+- [Angka yang tidak lolos di Bendung Perjaya](https://bagaskaraamuktipalapa.substack.com/p/angka-yang-tidak-lolos-di-bendung) (Substack)
+- [Bendung Perjaya OKU Timur: 9 tanya jawab singkat](https://telegra.ph/Bendung-Perjaya-OKU-Timur-9-tanya-jawab-singkat-12-27) (Telegraph)
+- [Data Bendung Perjaya: ukuran dan hasil hitungan](https://rentry.co/bagaskara-data-bendung-perjaya) (Rentry)
+
+Naskahnya ada di folder [`artikel/`](artikel).
 
 ## Karya lain tentang bendung ini
 
