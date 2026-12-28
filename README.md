@@ -4,6 +4,8 @@ Studi Bendung Perjaya di Sungai Komering, OKU Timur, Sumatera Selatan: laporan, 
 
 Bacaan per nomor ada di [mooncrust.my.id/karya/bendung-perjaya](https://mooncrust.my.id/karya/bendung-perjaya).
 
+Versi videonya, 4 menit 37 detik, bisa ditonton di [halaman studi](https://mooncrust.my.id/karya/bendung-perjaya#video) atau di [Instagram](https://www.instagram.com/reel/DhfumejsKxT/).
+
 ![Potongan Bendung Perjaya FG1 sampai FG3](autocad/lembar/S-06.png)
 
 ## Isi repo
